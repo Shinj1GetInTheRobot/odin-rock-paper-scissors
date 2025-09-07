@@ -1,5 +1,5 @@
-Doing The Odin Project's web dev course...
+Doing The Odin Project's wed dev course...
 
-Very basic rock paper scissors game, played in the console
+Very basic Rock Paper Scissors game, played in the console.
 
-:D
+:)
