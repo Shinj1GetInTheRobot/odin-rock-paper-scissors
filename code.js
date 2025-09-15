@@ -1,21 +1,74 @@
-function validChoice(choice) {
-    switch (choice) {
-        case "rock":
-        case "paper":
-        case "scissors":
-            return true;
-        default:
-            return false;
-    }
+// function validChoice(choice) {
+//     switch (choice) {
+//         case "rock":
+//         case "paper":
+//         case "scissors":
+//             return true;
+//         default:
+//             return false;
+//     }
+// }
+
+// function getHumanChoice() {
+//     let choice = prompt("Type either 'Rock', 'Paper', or 'Scissors'").toLowerCase();
+//     if (!validChoice(choice)) {
+//         console.log(`${choice} is not a valid choice!`);
+//         return getHumanChoice();
+//     }
+//     return choice;
+// }
+
+const rounds = 5;
+
+let humanScore, computerScore, currRound;
+humanScore = computerScore = 0;
+currRound = 1;
+
+function setupButtons() {
+    const buttons = document.querySelectorAll("button");
+    buttons.forEach((button) => {
+        button.addEventListener("click", (e) => {
+            play(button.textContent.toLowerCase());
+        });
+    });
 }
 
-function getHumanChoice() {
-    let choice = prompt("Type either 'Rock', 'Paper', or 'Scissors'").toLowerCase();
-    if (!validChoice(choice)) {
-        console.log(`${choice} is not a valid choice!`);
-        return getHumanChoice();
+function play(humanChoice) {
+    if (currRound > rounds) return;
+    const computerChoice = getComputerChoice();
+    
+    updateImg(computerChoice, ".comp-image");
+    updateImg(humanChoice, ".human-image");
+    if (humanChoice === computerChoice) {
+        computerScore++;
+        humanScore++;
+        printRound("Tie!");
     }
-    return choice;
+    else if ((humanChoice === "rock" && computerChoice === "paper") ||
+        (humanChoice === "paper" && computerChoice === "scissors") ||
+        (humanChoice === "scissors" && computerChoice === "rock")
+    ) {
+        computerScore++;
+        printRound("Comp won!");
+    }
+    else {
+        humanScore++;
+        printRound("You won!");
+    }
+    updateScore();
+    currRound++;
+}
+
+function updateScore() {
+    const scoreP = document.querySelector(".score");
+    scoreP.innerHTML = `<strong>Score:</strong> You ${humanScore} - ${computerScore} Comp`;
+}
+
+function updateImg(choice, cls) {
+    const image = document.querySelector(cls);
+    let img_path = `./images/${choice}`;
+    img_path += choice === "paper" ? ".jpg" : ".png";
+    image.src = img_path;
 }
 
 function getComputerChoice() {
@@ -26,45 +79,9 @@ function getComputerChoice() {
     return "poo";
 }
 
-let humanScore, computerScore;
-humanScore = computerScore = 0;
-
-function playRound() {
-    const humanChoice = getHumanChoice();
-    const computerChoice = getComputerChoice();
-    console.log(`   Human chose ${humanChoice}`);
-    console.log(`   Computer chose ${computerChoice}`);
-    if (humanChoice === computerChoice) {
-        console.log("   Tie!");
-        return;
-    }
-    if ((humanChoice === "rock" && computerChoice === "paper") ||
-        (humanChoice === "paper" && computerChoice === "scissors") ||
-        (humanChoice === "scissors" && computerChoice === "rock")
-    ) {
-        console.log("   Computer won!");
-        computerScore++;
-    }
-    else {
-        console.log("   Human won!");
-        humanScore++;
-    }
+function printRound(str) {
+    const roundP = document.querySelector(`.game-${currRound}`);
+    roundP.textContent += ` ${str}`;
 }
 
-function printResult() {
-    console.log("Game Finished!");
-    console.log(`   Human ${humanScore} - ${computerScore} Computer`);
-    if (humanScore === computerScore) console.log("   Game is a tie!");
-    else if (humanScore <= computerScore) console.log("   Computer Wins!");
-    else console.log("   Human Wins!");
-}
-
-function playGame(rounds) {
-    for (i = 0; i < rounds; i++) {
-        console.log(`Round ${i + 1}:`);
-        playRound();
-    }
-    printResult();
-}
-
-//playGame(5);
+setupButtons();
