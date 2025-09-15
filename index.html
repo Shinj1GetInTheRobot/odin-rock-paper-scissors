@@ -4,13 +4,38 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <link rel="stylesheet" href="./style.css">
 </head>
 <body>
     <h1>Rock Paper Scissors!</h1>
-    <p>(Hint: Open the console!)</p>
+    <div class="buttons">
+        <button>Rock</button>
+        <button>Paper</button>
+        <button>Scissors</button>
+    </div>
+    <div class="images">
+        <div class="image">
+            <h2>You played:</h2>
+            <img src="./images/paper.jpg" width="200" height="200">
+        </div>
+        <div class="image">
+            <h2>Comp played:</h2>
+            <img src="./images/paper.jpg" width="200" height="200">
+        </div>
+    </div>
+    <div class="results">
+        <h2>Results</h2>
+        <p><strong>Score:</strong> You # - # Computer</p>
+        <div class="history">
+            <p class="game-1">Game 1:</p>
+            <p class="game-2">Game 2:</p>
+            <p class="game-3">Game 3:</p>
+            <p class="game-4">Game 4:</p>
+            <p class="game-5">Game 5:</p>
+        </div>
+    </div>
 
     <script>
-
         function validChoice(choice) {
             switch (choice) {
                 case "rock":
@@ -80,7 +105,7 @@
             printResult();
         }
 
-        playGame(5);
+        //playGame(5);
 
         
     </script>
